@@ -18,14 +18,18 @@ import {
   SheetTrigger,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 export const navLinks = [
-  { title: "PROJECTS", href: "/", scrollTo: "projects" },
-  { title: "PROPERTIES", href: "/", scrollTo: "properties" },
-  { title: "ABOUT US", href: "/", scrollTo: "about-us" },
-  { title: "OUR LEGACY", href: "/", scrollTo: "stats" },
-  { title: "CONTACT", href: "/", scrollTo: "register-interest" },
+  { title: "SPOTLIGHT", href: "/#projects", scrollTo: "projects" },
+  { title: "BADYA", href: "/#properties", scrollTo: "properties" },
+  { title: "ABOUT", href: "/#about-us", scrollTo: "about-us" },
+  { title: "EXPLORE", href: "/#stats", scrollTo: "stats" },
+  {
+    title: "CONTACT",
+    href: "/#register-interest",
+    scrollTo: "register-interest",
+  },
 ];
 
 const handleSmoothScroll = (
@@ -63,7 +67,7 @@ export default function Navbar({ className }: { className?: string }) {
                     }
                     className={cn(
                       navigationMenuTriggerStyle(),
-                      "h-8 px-2 xl:px-3 text-[10px] xl:text-[12px] font-bold transition-all hover:bg-primary hover:text-white rounded-full bg-transparent text-foreground border-none shadow-none focus:bg-primary focus:text-white uppercase tracking-tight",
+                      "h-8 px-2 xl:px-3 text-[10px] xl:text-[12px] font-bold transition-all hover:bg-primary hover:text-white rounded-full bg-transparent text-foreground border-none shadow-none focus:text-foreground focubg-transparentte uppercase tracking-tight",
                     )}
                   >
                     {link.title}
@@ -79,11 +83,20 @@ export default function Navbar({ className }: { className?: string }) {
       <div className="flex items-center gap-4">
         <a
           href={`tel:${phoneNumber}`}
-          className="hidden lg:flex items-center gap-2 h-8 px-2 xl:px-3 text-[10px] xl:text-[12px] font-bold transition-all hover:bg-primary hover:text-white rounded-full bg-transparent text-foreground focus:bg-primary focus:text-white uppercase tracking-tight"
+          className="hidden lg:flex items-center hover:text-primary gap-2 h-8 px-2 xl:px-3 text-[10px] xl:text-[12px] font-bold transition-all rounded-full bg-transparent text-foreground focus:text-foreground focubg-transparentte uppercase tracking-tight"
         >
           <Phone className="h-3 w-3 xl:h-4 xl:w-4" />
           <span>{phoneNumber}</span>
         </a>
+        <Link
+          href="/#register-interest"
+          onClick={(e) =>
+            isHomePage && handleSmoothScroll(e, "register-interest")
+          }
+          className={cn(buttonVariants(), "hidden sm:flex")}
+        >
+          Request A Sales Call
+        </Link>
 
         {/* Mobile Menu */}
         <Sheet open={open} onOpenChange={setOpen}>
@@ -112,8 +125,20 @@ export default function Navbar({ className }: { className?: string }) {
                   {link.title}
                 </Link>
               ))}
-              <div className="pt-6 mt-auto border-t">
+              <div className="pt-6 mt-auto border-t space-y-4">
                 <Button asChild variant="default" size="lg" className="w-full">
+                  <Link
+                    href="/#register-interest"
+                    onClick={(e) => {
+                      if (isHomePage)
+                        handleSmoothScroll(e, "register-interest");
+                      setOpen(false);
+                    }}
+                  >
+                    Request A Sales Call
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="w-full">
                   <a
                     href={`tel:${phoneNumber}`}
                     onClick={() => setOpen(false)}

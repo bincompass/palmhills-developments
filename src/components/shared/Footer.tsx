@@ -3,33 +3,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Phone,
-  Video,
-  MessageCircle,
-  Facebook,
-  Instagram,
-  Youtube,
-  Linkedin,
-} from "lucide-react";
+import { Phone, Video, MessageCircle } from "lucide-react";
 
 const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
 const footerLinks = {
   links: [
-    { name: "About Us", href: "/", scrollTo: "about-us" },
-    { name: "Our Legacy", href: "/", scrollTo: "stats" },
-    { name: "Contact", href: "/", scrollTo: "register-interest" },
+    { name: "About Us", href: "/#about-us", scrollTo: "about-us" },
+    { name: "Explore", href: "/#stats", scrollTo: "stats" },
+    {
+      name: "Contact",
+      href: "/#register-interest",
+      scrollTo: "register-interest",
+    },
   ],
   projects: [
-    { name: "Tycoon Tower", href: "/", scrollTo: "projects" },
-    { name: "Nile Boulevard", href: "/", scrollTo: "projects" },
-    { name: "Nile Business City", href: "/", scrollTo: "projects" },
-    {
-      name: "31 North Tower - The New Capital",
-      href: "/",
-      scrollTo: "projects",
-    },
+    { name: "Badya", href: "/#projects", scrollTo: "projects" },
+    { name: "P/X", href: "/#projects", scrollTo: "projects" },
+    { name: "Hacienda Heneish", href: "/#projects", scrollTo: "projects" },
+    { name: "Hacienda Waters", href: "/#projects", scrollTo: "projects" },
+    { name: "Palm Hills New Cairo", href: "/#projects", scrollTo: "projects" },
+    { name: "Palm Hills Alexandria", href: "/#projects", scrollTo: "projects" },
   ],
   contact: [
     { name: phoneNumber, href: `tel:${phoneNumber}`, icon: Phone },
@@ -43,18 +37,6 @@ const footerLinks = {
       name: "Contact via WhatsApp",
       href: `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}`,
       icon: MessageCircle,
-    },
-  ],
-  socials: [
-    { icon: Facebook, href: "https://www.facebook.com/NileDevelopments/" },
-    { icon: Instagram, href: "https://www.instagram.com/nile.developments/" },
-    {
-      icon: Youtube,
-      href: "https://www.youtube.com/channel/UCYYiCSUHU8GVWtj0_pOwZdQ",
-    },
-    {
-      icon: Linkedin,
-      href: "https://www.linkedin.com/company/nile-developments/",
     },
   ],
 };
@@ -77,7 +59,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-black text-white pt-20 pb-10">
+    <footer className="bg-[#181818] text-white pt-20 pb-10">
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-20">
           {/* Logo and Contact Info */}
@@ -85,7 +67,7 @@ export default function Footer() {
             <Link href="/" className="block">
               <Image
                 src="/assets/images/logos/main-logo.svg"
-                alt="Nile Developments Logo"
+                alt="Palm Hills Developments Logo"
                 width={180}
                 height={70}
                 className="h-14 w-auto brightness-0 invert"
@@ -153,8 +135,8 @@ export default function Footer() {
                     }}
                     className="flex items-center gap-4 group"
                   >
-                    <div className="w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-[#b89156]/10 transition-colors">
-                      <item.icon className="w-5 h-5 text-[#b89156]" />
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+                      <item.icon className="w-5 h-5 text-primary" />
                     </div>
                     <span className="text-sm text-gray-400 group-hover:text-white transition-colors font-light">
                       {item.name}
@@ -167,23 +149,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-xs text-gray-500 font-light text-center md:text-left">
-            © 2026 Nile Developments - Privacy policy Carefully crafted by{" "}
-            <span className="text-white">Right Mind ©</span>
+        <div className="pt-8 border-t border-white/10 flex justify-center items-center">
+          <p className="text-sm text-gray-500 font-light text-center">
+            ©2026 - Palm Hills Developments | All right reserved
           </p>
-
-          <div className="flex items-center gap-6">
-            {footerLinks.socials.map((social, index) => (
-              <a
-                key={index}
-                href={social.href}
-                className="text-gray-400 hover:text-white transition-all hover:scale-110"
-              >
-                <social.icon className="w-5 h-5" />
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

@@ -1,52 +1,54 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
-import "./globals.css";
+import { Montserrat } from "next/font/google";
 import Header from "@/components/shared/header";
 import Footer from "@/components/shared/Footer";
 import ScrollToTop from "@/components/shared/ScrollToTop";
 import StructuredData from "@/components/shared/StructuredData";
+import "./globals.css";
 
-const roboto = Roboto({
-  variable: "--font-roboto",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["100", "300", "400", "500", "700", "900"],
+  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "شركة النيل للتطوير العقاري | رواد ناطحات السحاب",
+  title: "بالم هيلز للتعمير | مجتمعات متكاملة ومستدامة في مصر",
   description:
-    "نايل للتطوير العقاري هي شركة مساهمة مصرية ومقيدة بالبورصة وهيئة الاستثمار أسست بواسطة المهندس محمد طاهر و الأستاذ محمود طاهر.",
+    "شركة بالم هيلز للتعمير هي الرائدة في مجال التطوير العقاري في مصر، متخصصة في بناء مجتمعات سكنية وتجارية ومنتجعات سياحية متكاملة منذ عام 1997. اكتشف عالم من الرفاهية.",
   icons: {
-    icon: "/fav-icon.png",
-    shortcut: "/fav-icon.png",
-    apple: "/fav-icon.png",
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
     other: {
       rel: "apple-touch-icon-precomposed",
-      url: "/fav-icon.png",
+      url: "/favicon.png",
     },
   },
   keywords: [
-    "نايل للتطوير العقاري",
-    "شركة نايل",
-    "العقارات المصرية",
-    "ناطحات السحاب مصر",
-    "العاصمة الإدارية الجديدة",
-    "القاهرة الجديدة",
-    "المنصورة",
-    "مطور عقاري",
-    "برج تايكون",
-    "31 نورث تاور",
-    "نايل بيزنس سيتي",
-    "نايل بوليفارد",
-    "الأبراج التجارية مصر",
-    "المجمعات السكنية مصر",
-    "Nile Developments",
+    "بالم هيلز",
+    "بالم هيلز للتعمير",
+    "شركة بالم هيلز",
+    "بالم هيلز للتطوير العقاري",
+    "عقارات مصر",
+    "مجتمعات متكاملة",
+    "باديا بالم هيلز",
+    "بالم هيلز أكتوبر",
+    "بالم هيلز القاهرة الجديدة",
+    "هاسيندا باي",
+    "هاسيندا وايت",
+    "مطور عقاري مصر",
+    "مشروعات بالم هيلز",
+    "كمبوند بالم هيلز",
+    "Palm Hills",
+    "Palm Hills Developments",
     "Egyptian real estate",
-    "New Administrative Capital",
+    "Badya Palm Hills",
+    "Hacienda Bay",
   ],
-  authors: [{ name: "Nile Developments" }],
-  creator: "Nile Developments",
-  publisher: "Nile Developments",
+  authors: [{ name: "Palm Hills Developments" }],
+  creator: "Palm Hills Developments",
+  publisher: "Palm Hills Developments",
   formatDetection: {
     email: false,
     address: false,
@@ -57,11 +59,11 @@ export const metadata: Metadata = {
     canonical: process.env.NEXT_PUBLIC_SITE_URL,
   },
   openGraph: {
-    title: "شركة النيل للتطوير العقاري | رواد ناطحات السحاب",
+    title: "بالم هيلز للتعمير | مجتمعات متكاملة ومستدامة في مصر",
     description:
-      "نايل للتطوير العقاري هي شركة مساهمة مصرية ومقيدة بالبورصة وهيئة الاستثمار أسست بواسطة المهندس محمد طاهر و الأستاذ محمود طاهر.",
+      "شركة بالم هيلز للتعمير هي الرائدة في مجال التطوير العقاري في مصر، متخصصة في بناء مجتمعات سكنية وتجارية ومنتجعات سياحية متكاملة منذ عام 1997.",
     url: process.env.NEXT_PUBLIC_SITE_URL,
-    siteName: "Nile Developments",
+    siteName: "Palm Hills Developments",
     locale: "ar_AR",
     type: "website",
     images: [
@@ -69,15 +71,15 @@ export const metadata: Metadata = {
         url: "/assets/images/heros/hero.jpg",
         width: 1200,
         height: 630,
-        alt: "شركة نايل للتطوير العقاري - رائدة ناطحات السحاب",
+        alt: "بالم هيلز للتعمير - مجتمعات متكاملة",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "شركة النيل للتطوير العقاري | رواد ناطحات السحاب",
+    title: "بالم هيلز للتعمير | مجتمعات متكاملة ومستدامة في مصر",
     description:
-      "نايل للتطوير العقاري هي شركة مساهمة مصرية ومقيدة بالبورصة وهيئة الاستثمار أسست بواسطة المهندس محمد طاهر و الأستاذ محمود طاهر.",
+      "شركة بالم هيلز للتعمير هي الرائدة في مجال التطوير العقاري في مصر، متخصصة في بناء مجتمعات سكنية وتجارية ومنتجعات سياحية متكاملة منذ عام 1997.",
     images: ["/assets/images/heros/hero.jpg"],
   },
   robots: {
@@ -115,7 +117,7 @@ export default function RootLayout({
           `}</style>
         </noscript>
       </head>
-      <body className={`${roboto.variable} antialiased font-sans`}>
+      <body className={`${montserrat.variable} antialiased font-sans`}>
         <StructuredData />
         <Header />
         {children}
